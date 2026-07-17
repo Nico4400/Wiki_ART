@@ -1379,3 +1379,119 @@ mark.currentSearchMark {
     justify-content: space-between;
   }
 }
+
+
+/* Buscador: listado de páginas desplegable */
+
+.searchOverviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.searchOverviewSummary {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.searchOverviewSummary strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.searchOverviewSummary span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.searchOverviewToggle {
+  flex: none;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.searchOverviewToggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.searchOverviewToggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.searchOverviewToggle svg.open {
+  transform: rotate(180deg);
+}
+
+.searchOverviewPages {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(155px, 1fr)
+  );
+  gap: 7px;
+  max-height: 148px;
+  margin-top: 9px;
+  overflow-y: auto;
+  opacity: 1;
+  transition:
+    max-height 0.22s ease,
+    opacity 0.18s ease,
+    margin-top 0.22s ease;
+}
+
+.searchOverviewPages.collapsed {
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.searchOverviewPages.open {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .searchOverviewHeader {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .searchOverviewToggle {
+    width: 100%;
+  }
+
+  .searchOverviewPages {
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+
+  .searchOverviewPages.collapsed {
+    max-height: 0;
+  }
+}

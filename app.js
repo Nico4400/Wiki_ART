@@ -1,4 +1,17 @@
-const state = { pages: [], loaded: new Map(), current: 'home', searchToken: 0, searchMatches: [], currentMatchIndex: -1, activeQuery: '', globalMatches: [], globalMatchIndex: -1, globalQuery: '' };
+const state = {
+  pages: [],
+  loaded: new Map(),
+  current: 'home',
+  searchToken: 0,
+  searchMatches: [],
+  currentMatchIndex: -1,
+  activeQuery: '',
+  globalMatches: [],
+  globalMatchIndex: -1,
+  globalQuery: '',
+  searchOverviewOpen: true
+};
+
 const OSTEO_TREE = {
   label: 'Osteoarticular', icon: '🦴', children: [
     { label: 'Generalidades', icon: '📖', pageId: 'osteo-generalidades' },
@@ -433,49 +446,185 @@ async function buildGlobalMatches(query){
   return matches;
 }
 
-function updateSearchNavigator(){
-  const total=state.globalMatches.length;
-  els.searchNavigator.hidden=total===0;
-  els.searchMatchCounter.textContent=total?`${state.globalMatchIndex+1} / ${total}`:'0 / 0';
-  const active=total?state.globalMatches[state.globalMatchIndex]:null;
+function updateSearchNavigator() {
+  const total = state.globalMatches.length;
 
-  const byPage=[];
-  const indexByPage=new Map();
-  state.globalMatches.forEach((match,index)=>{
-    let item=indexByPage.get(match.pageId);
-    if(!item){
-      item={pageId:match.pageId,pageTitle:match.pageTitle,count:0,firstIndex:index,pageNumber:byPage.length+1};
-      indexByPage.set(match.pageId,item);byPage.push(item);
+  els.searchNavigator.hidden = total === 0;
+  els.searchMatchCounter.textContent = total
+    ? `${state.globalMatchIndex + 1} / ${total}`
+    : '0 / 0';
+
+  const active = total
+    ? state.globalMatches[state.globalMatchIndex]
+    : null;
+
+  const byPage = [];
+  const indexByPage = new Map();
+
+  state.globalMatches.forEach((match, index) => {
+    let item = indexByPage.get(match.pageId);
+
+    if (!item) {
+      item = {
+        pageId: match.pageId,
+        pageTitle: match.pageTitle,
+        count: 0,
+        firstIndex: index,
+        pageNumber: byPage.length + 1
+      };
+
+      indexByPage.set(match.pageId, item);
+      byPage.push(item);
     }
+
     item.count++;
   });
 
-  const activePage=active?indexByPage.get(active.pageId):null;
-  els.searchMatchContext.textContent=active
-    ? `${active.pageTitle} · ${active.sectionTitle} · página ${activePage?.pageNumber || 1} de ${byPage.length}`
-    : '';
-  els.previousMatchBtn.disabled=total<2;
-  els.nextMatchBtn.disabled=total<2;
+  const activePage = active
+    ? indexByPage.get(active.pageId)
+    : null;
 
-  if(!els.searchOverview) return;
-  if(!total){els.searchOverview.innerHTML='';return;}
-  els.searchOverview.innerHTML=`
+  els.searchMatchContext.textContent = active
+    ? `${active.pageTitle} · ${active.sectionTitle} · página ${
+        activePage?.pageNumber || 1
+      } de ${byPage.length}`
+    : '';
+
+  els.previousMatchBtn.disabled = total < 2;
+  els.nextMatchBtn.disabled = total < 2;
+
+  if (!els.searchOverview) return;
+
+  if (!total) {
+    els.searchOverview.innerHTML = '';
+    return;
+  }
+
+  els.searchOverview.innerHTML = `
     <div class="searchOverviewHeader">
-      <strong>${total} ${total===1?'coincidencia':'coincidencias'}</strong>
-      <span>en ${byPage.length} ${byPage.length===1?'página':'páginas'}</span>
+      <div class="searchOverviewSummary">
+        <strong>
+          ${total} ${total === 1 ? 'coincidencia' : 'coincidencias'}
+        </strong>
+
+        <span>
+          en ${byPage.length} ${byPage.length === 1 ? 'página' : 'páginas'}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="searchOverviewToggle"
+        id="searchOverviewToggle"
+        aria-expanded="${state.searchOverviewOpen}"
+        title="${
+          state.searchOverviewOpen
+            ? 'Ocultar páginas con coincidencias'
+            : 'Mostrar páginas con coincidencias'
+        }"
+      >
+        <span>
+          ${
+            state.searchOverviewOpen
+              ? 'Ocultar páginas'
+              : 'Mostrar páginas'
+          }
+        </span>
+
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          class="${state.searchOverviewOpen ? 'open' : ''}"
+        >
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </button>
     </div>
-    <div class="searchOverviewPages">
-      ${byPage.map(item=>`
-        <button type="button"
-          class="searchPageCount ${active?.pageId===item.pageId?'active':''}"
+
+    <div
+      class="searchOverviewPages ${
+        state.searchOverviewOpen ? 'open' : 'collapsed'
+      }"
+      id="searchOverviewPages"
+    >
+      ${byPage.map(item => `
+        <button
+          type="button"
+          class="searchPageCount ${
+            active?.pageId === item.pageId ? 'active' : ''
+          }"
           data-global-page-index="${item.firstIndex}"
-          title="Ir a la primera coincidencia en ${escapeHtml(item.pageTitle)}">
-          <span class="searchPageNumber">${String(item.pageNumber).padStart(2,'0')}</span>
-          <span class="searchPageName">${escapeHtml(item.pageTitle)}</span>
+          title="Ir a la primera coincidencia en ${
+            escapeHtml(item.pageTitle)
+          }"
+        >
+          <span class="searchPageNumber">
+            ${String(item.pageNumber).padStart(2, '0')}
+          </span>
+
+          <span class="searchPageName">
+            ${escapeHtml(item.pageTitle)}
+          </span>
+
           <strong>${item.count}</strong>
-        </button>`).join('')}
-    </div>`;
-  els.searchOverview.querySelectorAll('[data-global-page-index]').forEach(btn=>btn.addEventListener('click',()=>highlightGlobalMatchOnCurrentPage(Number(btn.dataset.globalPageIndex),true)));
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  const overviewToggle = document.getElementById(
+    'searchOverviewToggle'
+  );
+
+  overviewToggle?.addEventListener('click', () => {
+    state.searchOverviewOpen = !state.searchOverviewOpen;
+
+    const pages = document.getElementById(
+      'searchOverviewPages'
+    );
+
+    const icon = overviewToggle.querySelector('svg');
+    const label = overviewToggle.querySelector('span');
+
+    overviewToggle.setAttribute(
+      'aria-expanded',
+      String(state.searchOverviewOpen)
+    );
+
+    overviewToggle.title = state.searchOverviewOpen
+      ? 'Ocultar páginas con coincidencias'
+      : 'Mostrar páginas con coincidencias';
+
+    label.textContent = state.searchOverviewOpen
+      ? 'Ocultar páginas'
+      : 'Mostrar páginas';
+
+    pages.classList.toggle(
+      'open',
+      state.searchOverviewOpen
+    );
+
+    pages.classList.toggle(
+      'collapsed',
+      !state.searchOverviewOpen
+    );
+
+    icon.classList.toggle(
+      'open',
+      state.searchOverviewOpen
+    );
+  });
+
+  els.searchOverview
+    .querySelectorAll('[data-global-page-index]')
+    .forEach(button => {
+      button.addEventListener('click', () => {
+        highlightGlobalMatchOnCurrentPage(
+          Number(button.dataset.globalPageIndex),
+          true
+        );
+      });
+    });
 }
 
 function highlightCurrentPage(query){
