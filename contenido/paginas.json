@@ -1,0 +1,379 @@
+[
+  {
+    "id": "generalidades",
+    "titulo": "Generalidades",
+    "grupo": "Generalidades",
+    "icono": "📘",
+    "archivo": "contenido/baremo-completo/generalidades.md",
+    "descripcion": "Objetivo, definición de secuela, criterios de aplicación y reglas generales.",
+    "alias": []
+  },
+  {
+    "id": "factores-ponderacion",
+    "titulo": "Factores de ponderación",
+    "grupo": "Generalidades",
+    "icono": "⚖️",
+    "archivo": "contenido/baremo-completo/factores-ponderacion.md",
+    "descripcion": "Tipo de actividad, reubicación laboral, edad y operatoria de cálculo.",
+    "alias": []
+  },
+  {
+    "id": "capacidad-restante",
+    "titulo": "Capacidad restante y preexistencias",
+    "grupo": "Generalidades",
+    "icono": "🧮",
+    "archivo": "contenido/baremo-completo/capacidad-restante.md",
+    "descripcion": "Metodologías para secuelas concurrentes y preexistencias.",
+    "alias": []
+  },
+  {
+    "id": "osteo-generalidades",
+    "titulo": "Generalidades osteoarticulares",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Generalidades",
+    "icono": "📖",
+    "archivo": "contenido/01-osteoarticular/generalidades.md",
+    "descripcion": "Regiones, reglas generales, goniometría y anquilosis.",
+    "alias": []
+  },
+  {
+    "id": "miembro-superior-generalidades",
+    "titulo": "Generalidades del miembro superior",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro superior",
+    "icono": "📖",
+    "archivo": "contenido/01-osteoarticular/miembro-superior-generalidades.md",
+    "descripcion": "Reglas, límites, amputaciones, fracturas, prótesis y lesiones generales.",
+    "alias": []
+  },
+  {
+    "id": "hombro",
+    "titulo": "Hombro",
+    "grupo": "Osteoarticular",
+    "icono": "💪",
+    "archivo": "contenido/miembro-superior/hombro.md",
+    "descripcion": "Fracturas, prótesis, inestabilidad, lesiones músculo-tendinosas, movilidad y anquilosis.",
+    "alias": [
+      "manguito rotador",
+      "supraespinoso",
+      "luxacion de hombro",
+      "clavicula"
+    ],
+    "subgrupo": "Miembro superior"
+  },
+  {
+    "id": "brazo",
+    "titulo": "Brazo",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro superior",
+    "icono": "💪",
+    "archivo": "contenido/01-osteoarticular/brazo.md",
+    "descripcion": "Amputaciones, fracturas y lesiones músculo-tendinosas.",
+    "alias": []
+  },
+  {
+    "id": "codo",
+    "titulo": "Codo",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro superior",
+    "icono": "💪",
+    "archivo": "contenido/01-osteoarticular/codo.md",
+    "descripcion": "Fracturas, prótesis, movilidad y anquilosis.",
+    "alias": []
+  },
+  {
+    "id": "antebrazo",
+    "titulo": "Antebrazo",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro superior",
+    "icono": "💪",
+    "archivo": "contenido/01-osteoarticular/antebrazo.md",
+    "descripcion": "Amputaciones, fracturas y lesiones músculo-tendinosas.",
+    "alias": []
+  },
+  {
+    "id": "muneca",
+    "titulo": "Muñeca",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro superior",
+    "icono": "✋",
+    "archivo": "contenido/01-osteoarticular/muneca.md",
+    "descripcion": "Fracturas, movilidad y anquilosis.",
+    "alias": [
+      "muñeca"
+    ]
+  },
+  {
+    "id": "mano",
+    "titulo": "Mano y dedos",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro superior",
+    "icono": "✋",
+    "archivo": "contenido/01-osteoarticular/mano.md",
+    "descripcion": "Amputaciones, movilidad y anquilosis de mano y dedos.",
+    "alias": []
+  },
+  {
+    "id": "miembro-inferior-generalidades",
+    "titulo": "Generalidades del miembro inferior",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro inferior",
+    "icono": "📖",
+    "archivo": "contenido/01-osteoarticular/miembro-inferior-generalidades.md",
+    "descripcion": "Reglas, límites, amputaciones, fracturas y prótesis.",
+    "alias": []
+  },
+  {
+    "id": "cadera",
+    "titulo": "Cadera y hemipelvis",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro inferior",
+    "icono": "🦴",
+    "archivo": "contenido/01-osteoarticular/cadera.md",
+    "descripcion": "Fracturas, prótesis, movilidad y anquilosis.",
+    "alias": []
+  },
+  {
+    "id": "muslo",
+    "titulo": "Muslo",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro inferior",
+    "icono": "🦵",
+    "archivo": "contenido/01-osteoarticular/muslo.md",
+    "descripcion": "Amputaciones y fracturas.",
+    "alias": []
+  },
+  {
+    "id": "rodilla",
+    "titulo": "Rodilla",
+    "grupo": "Osteoarticular",
+    "icono": "🦵",
+    "archivo": "contenido/miembro-inferior/rodilla.md",
+    "descripcion": "Fracturas, prótesis, ligamentos, meniscos, movilidad y anquilosis.",
+    "alias": [
+      "lca",
+      "lcp",
+      "menisco",
+      "rotula",
+      "esguince de rodilla",
+      "ligamento cruzado"
+    ],
+    "subgrupo": "Miembro inferior"
+  },
+  {
+    "id": "pierna",
+    "titulo": "Pierna",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro inferior",
+    "icono": "🦵",
+    "archivo": "contenido/01-osteoarticular/pierna.md",
+    "descripcion": "Amputaciones, fracturas y límites.",
+    "alias": []
+  },
+  {
+    "id": "tobillo",
+    "titulo": "Tobillo",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro inferior",
+    "icono": "🦶",
+    "archivo": "contenido/01-osteoarticular/tobillo.md",
+    "descripcion": "Fracturas, prótesis, movilidad y anquilosis.",
+    "alias": []
+  },
+  {
+    "id": "pie",
+    "titulo": "Pie y dedos",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Miembro inferior",
+    "icono": "🦶",
+    "archivo": "contenido/01-osteoarticular/pie.md",
+    "descripcion": "Amputaciones, fracturas, movilidad y anquilosis.",
+    "alias": []
+  },
+  {
+    "id": "columna",
+    "titulo": "Columna vertebral",
+    "grupo": "Osteoarticular",
+    "subgrupo": "Columna",
+    "icono": "🦴",
+    "archivo": "contenido/01-osteoarticular/columna.md",
+    "descripcion": "Fracturas, lesiones discales, goniometría y anquilosis.",
+    "alias": [
+      "cervical",
+      "dorsolumbar",
+      "lumbar",
+      "sacrococcigea"
+    ]
+  },
+  {
+    "id": "piel",
+    "titulo": "Piel, quemaduras y cicatrices",
+    "grupo": "Piel",
+    "icono": "🩹",
+    "archivo": "contenido/baremo-completo/piel.md",
+    "descripcion": "Enfermedades dermatológicas, quemaduras, cicatrices y animales ponzoñosos.",
+    "alias": [
+      "quemadura",
+      "cicatriz",
+      "dermatitis",
+      "piel"
+    ]
+  },
+  {
+    "id": "cabeza-rostro",
+    "titulo": "Cabeza y rostro",
+    "grupo": "Cabeza y rostro",
+    "icono": "🙂",
+    "archivo": "contenido/baremo-completo/cabeza-rostro.md",
+    "descripcion": "Secuelas de cabeza y rostro.",
+    "alias": []
+  },
+  {
+    "id": "oftalmologia",
+    "titulo": "Oftalmología",
+    "grupo": "Oftalmología",
+    "icono": "👁️",
+    "archivo": "contenido/baremo-completo/oftalmologia.md",
+    "descripcion": "Agudeza visual, campo visual, musculatura extraocular y otras secuelas oftalmológicas.",
+    "alias": [
+      "vision",
+      "agudeza visual",
+      "campo visual",
+      "diplopia"
+    ]
+  },
+  {
+    "id": "otorrinolaringologia",
+    "titulo": "Oído, nariz, laringe y voz",
+    "grupo": "Otorrinolaringología",
+    "icono": "👂",
+    "archivo": "contenido/baremo-completo/otorrinolaringologia.md",
+    "descripcion": "Hipoacusia, equilibrio, nariz, laringe y aparato fonatorio.",
+    "alias": [
+      "hipoacusia",
+      "audicion",
+      "vertigo",
+      "nariz",
+      "voz",
+      "laringe"
+    ]
+  },
+  {
+    "id": "respiratorio",
+    "titulo": "Sistema respiratorio",
+    "grupo": "Sistema respiratorio",
+    "icono": "🫁",
+    "archivo": "contenido/baremo-completo/respiratorio.md",
+    "descripcion": "Función respiratoria, pared torácica y secuelas pulmonares.",
+    "alias": []
+  },
+  {
+    "id": "cardiovascular",
+    "titulo": "Sistema cardiovascular",
+    "grupo": "Sistema cardiovascular",
+    "icono": "🫀",
+    "archivo": "contenido/baremo-completo/cardiovascular.md",
+    "descripcion": "Corazón, pericardio, vasos y enfermedad venosa.",
+    "alias": []
+  },
+  {
+    "id": "digestivo",
+    "titulo": "Sistema digestivo",
+    "grupo": "Sistema digestivo",
+    "icono": "🍽️",
+    "archivo": "contenido/baremo-completo/digestivo.md",
+    "descripcion": "Cavidad oral, tubo digestivo, hígado, vías biliares, páncreas y bazo.",
+    "alias": []
+  },
+  {
+    "id": "nefro-urologico",
+    "titulo": "Sistema nefro-urológico",
+    "grupo": "Sistema nefro-urológico",
+    "icono": "🧪",
+    "archivo": "contenido/baremo-completo/nefro-urologico.md",
+    "descripcion": "Riñón, insuficiencia renal, uréter, vejiga y vías urinarias.",
+    "alias": []
+  },
+  {
+    "id": "genital-masculino",
+    "titulo": "Aparato genital masculino",
+    "grupo": "Aparato genital",
+    "icono": "♂️",
+    "archivo": "contenido/baremo-completo/genital-masculino.md",
+    "descripcion": "Secuelas del aparato genital masculino.",
+    "alias": []
+  },
+  {
+    "id": "genital-femenino",
+    "titulo": "Aparato genital femenino",
+    "grupo": "Aparato genital",
+    "icono": "♀️",
+    "archivo": "contenido/baremo-completo/genital-femenino.md",
+    "descripcion": "Secuelas del aparato genital femenino.",
+    "alias": []
+  },
+  {
+    "id": "hematopoyetico",
+    "titulo": "Sistema hematopoyético",
+    "grupo": "Sistema hematopoyético",
+    "icono": "🩸",
+    "archivo": "contenido/baremo-completo/hematopoyetico.md",
+    "descripcion": "Anemias, neutropenias, leucemias y otras alteraciones hematológicas.",
+    "alias": []
+  },
+  {
+    "id": "nervioso",
+    "titulo": "Sistema nervioso completo",
+    "grupo": "Sistema nervioso",
+    "icono": "🧠",
+    "archivo": "contenido/baremo-completo/nervioso.md",
+    "descripcion": "Pares craneales, raíces, nervios periféricos, médula, SNC, epilepsia y funciones cognitivas.",
+    "alias": [
+      "neurologia",
+      "nervios perifericos",
+      "medula",
+      "pares craneales",
+      "epilepsia"
+    ]
+  },
+  {
+    "id": "psiquiatria",
+    "titulo": "Psiquiatría",
+    "grupo": "Psiquiatría",
+    "icono": "🧠",
+    "archivo": "contenido/baremo-completo/psiquiatria.md",
+    "descripcion": "Reacciones vivenciales anormales y criterios de ponderación.",
+    "alias": [
+      "rvana",
+      "reaccion vivencial",
+      "estres postraumatico"
+    ]
+  },
+  {
+    "id": "infectologia",
+    "titulo": "Infectología",
+    "grupo": "Infectología",
+    "icono": "🦠",
+    "archivo": "contenido/baremo-completo/infectologia.md",
+    "descripcion": "Brucelosis, fiebres hemorrágicas e infecciones de piel, partes blandas y hueso.",
+    "alias": []
+  },
+  {
+    "id": "oncologia",
+    "titulo": "Oncología",
+    "grupo": "Oncología",
+    "icono": "🎗️",
+    "archivo": "contenido/baremo-completo/oncologia.md",
+    "descripcion": "Cáncer profesional y tablas por localización y estadio.",
+    "alias": []
+  },
+  {
+    "id": "toxicologia",
+    "titulo": "Toxicología",
+    "grupo": "Toxicología",
+    "icono": "☣️",
+    "archivo": "contenido/baremo-completo/toxicologia.md",
+    "descripcion": "Intoxicaciones, grupos de tóxicos y agentes del Decreto 658/96.",
+    "alias": []
+  }
+]

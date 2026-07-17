@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wiki ART interna para interpretar el Baremo de Incapacidades Laborales." />
+  <title>Wiki ART · Baremo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="appShell">
+    <header class="topbar">
+      <button id="brandBtn" class="brand brandButton" type="button" aria-label="Ir al inicio general">
+        <span class="brandMark" aria-hidden="true">⚖</span>
+        <span><strong>Wiki ART</strong><small>Interpretación del Baremo</small></span>
+      </button>
+      <button id="menuBtn" class="iconBtn menuBtn" aria-label="Abrir menú" title="Abrir menú">☰</button>
+      <div class="globalSearch" role="search">
+        <span class="searchIcon">⌕</span>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Buscar lesión, región o concepto…" />
+        <kbd>Ctrl K</kbd>
+        <button id="clearBtn" class="clearSearch" aria-label="Limpiar búsqueda">×</button>
+        <div id="searchNavigator" class="searchNavigator" hidden aria-label="Recorrer coincidencias en toda la Wiki">
+          <div class="searchNavigatorTop">
+            <div class="searchNavigatorInfo">
+              <span class="searchNavigatorLabel">Coincidencias en la Wiki</span>
+              <small id="searchMatchContext"></small>
+            </div>
+            <div class="searchNavigatorControls">
+              <button id="previousMatchBtn" class="matchNavButton" type="button" aria-label="Coincidencia anterior" title="Coincidencia anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span id="searchMatchCounter" class="searchMatchCounter">0 / 0</span>
+              <button id="nextMatchBtn" class="matchNavButton" type="button" aria-label="Coincidencia siguiente" title="Coincidencia siguiente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="searchOverview" class="searchOverview" aria-label="Resumen de coincidencias por página"></div>
+        </div>
+        <div id="searchPanel" class="searchPanel" hidden></div>
+      </div>
+      <button id="themeBtn" class="iconBtn" aria-label="Cambiar tema">◐</button>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebarHeader">
+        <span>Contenido</span>
+        <button id="collapseSidebarBtn" class="iconBtn collapseSidebarBtn" aria-label="Ocultar contenido" title="Ocultar contenido">‹</button>
+        <button id="closeMenuBtn" class="iconBtn closeMenuBtn" aria-label="Cerrar menú">×</button>
+      </div>
+      <nav id="mainNav" class="mainNav" aria-label="Navegación principal"></nav>
+      <div class="sidebarFooter"><span class="statusDot"></span><span>Base interna · v1.0 jerarquía osteoarticular</span></div>
+    </aside>
+
+    <div id="backdrop" class="backdrop" hidden></div>
+    <button id="restoreSidebarBtn" class="restoreSidebarBtn" type="button" aria-label="Mostrar contenido" title="Mostrar contenido">›</button>
+
+    <main class="mainContent">
+      <section id="homePage" class="pageView homePage">
+        <section class="homeHero">
+          <div class="homeHeroCopy">
+            <p class="eyebrow">Herramienta interna del estudio</p>
+            <h1>Wiki ART</h1>
+            <p>Una guía clara y organizada para consultar el Baremo de Evaluación de Incapacidades Laborales por región, lesión y secuela.</p>
+          </div>
+          <div class="homeHeroPanel">
+            <strong>Cómo empezar</strong>
+            <ol>
+              <li>Elegí una región en el panel lateral.</li>
+              <li>Usá el buscador para ir a una lesión concreta.</li>
+              <li>Abrí la sección para ver tablas e interpretación.</li>
+            </ol>
+          </div>
+        </section>
+        <section class="homeCatalog">
+          <div class="sectionTitleRow">
+            <div><p class="eyebrow">Contenido</p><h2>Regiones disponibles</h2></div>
+            <span id="availabilityBadge" class="availabilityBadge"></span>
+          </div>
+          <div id="catalogGrid" class="catalogGrid"></div>
+        </section>
+      </section>
+
+      <section id="dynamicPage" class="pageView" hidden>
+        <div id="breadcrumb" class="breadcrumb"></div>
+        <section class="hero">
+          <div>
+            <p id="heroEyebrow" class="eyebrow"></p>
+            <h1 id="heroTitle"></h1>
+            <p id="heroText" class="heroText"></p>
+            <div id="heroChips" class="chips"></div>
+          </div>
+          <aside class="heroMeta"><div><span>Fuente</span><strong>Baremo 2025</strong></div><div><span>Estado</span><strong class="stateReady">Completo</strong></div></aside>
+        </section>
+        <article class="wikiColumn">
+          <section id="pageIndex" class="pageIndex inlineIndex open">
+            <button id="tocToggle" class="pageIndexHeader" aria-expanded="true"><span>En esta página</span><span class="chevron">⌄</span></button>
+            <div class="pageIndexTools">
+              <button id="openAllSections" type="button">Abrir todas</button>
+              <button id="closeAllSections" type="button">Cerrar todas</button>
+            </div>
+            <nav id="toc" class="pageIndexBody buttonIndex"></nav>
+          </section>
+          <article id="wikiContent" class="wikiContent"></article>
+        </article>
+      </section>
+
+      <button id="backToTop" class="backToTop" type="button" aria-label="Volver arriba" title="Volver arriba">↑</button>
+    </main>
+  </div>
+
+  <div id="tableViewer" class="tableViewer" hidden aria-hidden="true">
+    <div class="tableViewerBackdrop" data-table-viewer-close></div>
+    <section class="tableViewerDialog" role="dialog" aria-modal="true" aria-labelledby="tableViewerTitle">
+      <header class="tableViewerHeader">
+        <div>
+          <span class="officialBadge">OFICIAL</span>
+          <strong id="tableViewerTitle">Contenido oficial del Baremo</strong>
+        </div>
+        <div class="tableViewerActions">
+          <button id="tableZoomOut" type="button" aria-label="Reducir tamaño">−</button>
+          <span id="tableZoomValue">100%</span>
+          <button id="tableZoomIn" type="button" aria-label="Aumentar tamaño">+</button>
+          <button id="tableViewerClose" class="tableViewerClose" type="button" aria-label="Cerrar vista completa">×</button>
+        </div>
+      </header>
+      <div class="tableViewerCanvas">
+        <pre id="tableViewerContent"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
